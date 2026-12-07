@@ -1,5 +1,6 @@
 public class ModTools {
-    private static boolean spoilerControlled = true, deletedMessage = false;
+    private static boolean spoilerControlled = true;
+    private static int count = 0;
 
     public static boolean spoilerControlMode(String text) throws InterruptedException {
         String[] nameMessage = text.split(": ");
@@ -17,8 +18,8 @@ public class ModTools {
         if (spoilerControlled){
             String[] nameMessage = text.split(": ");
             if (nameMessage[0].contains("MOD") &&
-                    nameMessage[1].equalsIgnoreCase("/d")) deletedMessage = true;
-            if (!nameMessage[0].contains("MOD") && deletedMessage){ deletedMessage = false;
+                    nameMessage[1].equalsIgnoreCase("/d")) count++;
+            if (!nameMessage[0].contains("MOD") && count != 0){ count--;
                 return nameMessage[0]+": <message deleted>";}
         } return text;
     }

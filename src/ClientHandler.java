@@ -45,9 +45,8 @@ public class ClientHandler implements Runnable {
                     }
                 }
 
-                int delay =0;
-                if (ModTools.spoilerControlMode(text)) delay = 5;
-
+                int delayTimer =0;
+                if (ModTools.spoilerControlMode(text)) delayTimer = 10;
 
                 scheduler.schedule(()->{
                     String filteredText = ModTools.spoilerChecker(text);
@@ -56,7 +55,7 @@ public class ClientHandler implements Runnable {
                             receiver.println(filteredText);
                         }
                     }
-                    }, delay, TimeUnit.SECONDS);
+                    }, delayTimer, TimeUnit.SECONDS);
             }
         } catch (IOException | InterruptedException e) {
             System.out.println("Client error: " + e.getMessage());}
