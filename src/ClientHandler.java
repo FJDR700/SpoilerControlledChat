@@ -30,6 +30,7 @@ public class ClientHandler implements Runnable {
             else clients.add(out);
 
             out.println("Welcome "+name+" Write /quit to leave. \n[blank messages won't be sent]");
+            if (name.contains("MOD")) out.println("[/sc = Spoiler Control Mode | /nc = Normal Chat Mode | /d = Delete Message]");
             System.out.println(name+" was connected. Online: "+(clients.size()+modClients.size()));
 
             while ((userMessage = in.readLine()) != null) {
@@ -41,9 +42,9 @@ public class ClientHandler implements Runnable {
                         modReceiver.println(text);
                     }
                 }
-                if (ModTools.spoilerSwitch(name,userMessage) &&
+                if (ModTools.spoilerControlMode(name,userMessage) &&
                         !name.contains("MOD")) Thread.sleep(5000);
-                String filteredText = ModTools.spoilerFilter(text);
+                String filteredText = ModTools.spoilerChecker(text);
                 for (var receiver : clients) {
                     synchronized (receiver) {
                         receiver.println(filteredText);

@@ -1,21 +1,21 @@
 public class ModTools {
-    private static boolean noSpoilerMode = true, deleted = false;
+    private static boolean spoilerControlled = true, deletedMessage = false;
 
-    public static boolean spoilerSwitch(String name,String message){
+    public static boolean spoilerControlMode(String name, String message){
         if (name.contains("MOD")){
             switch (message.toLowerCase()) {
-                case "/nospoiler" -> noSpoilerMode = true;
-                case "/normal" -> noSpoilerMode = false;
+                case "/sc" -> spoilerControlled = true;
+                case "/nc" -> spoilerControlled = false;
             }
-        } return noSpoilerMode;
+        } return spoilerControlled;
     }
 
-    public static String spoilerFilter(String text){
-        if (noSpoilerMode){
+    public static String spoilerChecker(String text){
+        if (spoilerControlled){
             String[] nameMessage = text.split(": ");
             if (nameMessage[0].contains("MOD") &&
-                    nameMessage[1].equalsIgnoreCase("/delete")) deleted = true;
-            if (!nameMessage[0].contains("MOD") && deleted){ deleted = false;
+                    nameMessage[1].equalsIgnoreCase("/d")) deletedMessage = true;
+            if (!nameMessage[0].contains("MOD") && deletedMessage){ deletedMessage = false;
                 return nameMessage[0]+": <message deleted>";}
         } return text;
     }
