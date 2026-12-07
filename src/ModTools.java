@@ -1,14 +1,16 @@
 public class ModTools {
     private static boolean spoilerControlled = true, deletedMessage = false;
 
-    public static void spoilerControlMode(String text) throws InterruptedException {
+    public static boolean spoilerControlMode(String text) throws InterruptedException {
         String[] nameMessage = text.split(": ");
         if (nameMessage[0].contains("MOD")){
             switch (nameMessage[1].toLowerCase()) {
                 case "/sc" -> spoilerControlled = true;
                 case "/nc" -> spoilerControlled = false;
             }
-        } else if (spoilerControlled && !nameMessage[0].contains("MOD")) Thread.sleep(5000);
+        }
+        if (spoilerControlled && !nameMessage[0].contains("MOD")) return true;
+        else return false;
     }
 
     public static String spoilerChecker(String text){

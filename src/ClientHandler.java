@@ -1,6 +1,7 @@
 import java.io.*;
 import java.net.Socket;
 import java.util.List;
+import java.util.concurrent.*;
 
 public class ClientHandler implements Runnable {
 
@@ -33,6 +34,7 @@ public class ClientHandler implements Runnable {
             if (name.contains("MOD")) out.println("[/sc = Spoiler Control Mode | /nc = Normal Chat Mode | /d = Delete Message]");
             System.out.println(name+" was connected. Online: "+(clients.size()+modClients.size()));
 
+            ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
             while ((userMessage = in.readLine()) != null) {
                 if (userMessage.equalsIgnoreCase("/quit")) break;
                 String text = name+": "+userMessage;
@@ -43,14 +45,18 @@ public class ClientHandler implements Runnable {
                     }
                 }
 
-               ModTools.spoilerControlMode(text);
+                int delay =0;
+                if (ModTools.spoilerControlMode(text)) delay = 5;
 
-                String filteredText = ModTools.spoilerChecker(text);
-                for (var receiver : clients) {
-                    synchronized (receiver) {
-                        receiver.println(filteredText);
+
+                scheduler.schedule(()->{
+                    String filteredText = ModTools.spoilerChecker(text);
+                    for (var receiver : clients) {
+                        synchronized (receiver) {
+                            receiver.println(filteredText);
+                        }
                     }
-                }
+                    }, delay, TimeUnit.SECONDS);
             }
         } catch (IOException | InterruptedException e) {
             System.out.println("Client error: " + e.getMessage());}
