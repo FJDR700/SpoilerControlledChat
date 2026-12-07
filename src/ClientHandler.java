@@ -42,8 +42,9 @@ public class ClientHandler implements Runnable {
                         modReceiver.println(text);
                     }
                 }
-                if (ModTools.spoilerControlMode(name,userMessage) &&
-                        !name.contains("MOD")) Thread.sleep(5000);
+
+               ModTools.spoilerControlMode(text);
+
                 String filteredText = ModTools.spoilerChecker(text);
                 for (var receiver : clients) {
                     synchronized (receiver) {

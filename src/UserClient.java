@@ -9,9 +9,9 @@ public class UserClient implements Runnable {
     @Override
     public void run() {
         try {
-            String message;
-            while ((message = in.readLine()) != null) {
-                System.out.println(message);
+            String text;
+            while ((text = in.readLine()) != null) {
+                System.out.println(text);
             }
         } catch (IOException e) {System.out.println("Connection is closed.");}
     }
