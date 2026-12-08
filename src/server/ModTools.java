@@ -22,9 +22,8 @@ public class ModTools {
         if (spoilerControlled){
             String[] nameMessage = text.split(": "),
                     instantActs = nameMessage[1].split("");
-            if (nameMessage[0].contains("MOD"))
-                for (var c : instantActs){if (instantActs[0].equals("/"))
-                    switch (c.toLowerCase()){
+            if (nameMessage[0].contains("MOD") && instantActs[0].equals("/"))
+                for (var c : instantActs){ switch (c.toLowerCase()){
                     case "d" -> acts.add(Acts.DELETE);
                     case "u" -> acts.add(Acts.UNTOUCH);
                     case "h" -> acts.add(Acts.HIGHLIGHT);
