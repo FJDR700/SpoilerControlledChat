@@ -1,6 +1,6 @@
 package server;
 
-public enum Act {
+public enum Acts {
     DELETE,
     UNTOUCH,
     HIGHLIGHT;

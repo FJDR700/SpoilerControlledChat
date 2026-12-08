@@ -12,7 +12,7 @@ public class UserClient implements Runnable {
     public void run() {
         try {String text;
             while ((text = in.readLine()) != null) {System.out.println(text);}
-        } catch (IOException e) {System.out.println("Connection is closed.");}
+        } catch (IOException e) {System.out.println(Texts.CLOSED_CONNECTION);}
     }
 
     public void chat() {
@@ -21,7 +21,7 @@ public class UserClient implements Runnable {
             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
-            System.out.print("[Name with \"MOD\" to become moderator]\nWrite your name: ");
+            System.out.print(Texts.INPUT_NAME);
             String name = "";
             while(name.isBlank()) {name = scan.nextLine().trim();}
             out.println(name);
@@ -36,6 +36,6 @@ public class UserClient implements Runnable {
                 out.println(message);
                 if (message.equalsIgnoreCase("/quit")) break;
             }
-        } catch (IOException e) {System.out.println("Couldn't connect: "+e.getMessage());}
+        } catch (IOException e) {System.out.println(Texts.LOST_CONNECTION+e.getMessage());}
     }
 }

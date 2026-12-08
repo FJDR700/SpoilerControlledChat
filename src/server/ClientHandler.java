@@ -32,11 +32,9 @@ public class ClientHandler implements Runnable {
             if (name.contains("MOD")) {modClients.add(out);}
             else clients.add(out);
 
-            out.println("Welcome "+name+"! Write /quit to leave.");
-            if (name.contains("MOD")) out.println("[/s = Spoiler control mode]\n" +
-                    "[/n = Normal chat mode]\n[/d = Delete message]\n" +
-                    "[/u = Untouch message]\n[/h = Highlight message]\n[/ra = Remove all inputted acts]");
-            System.out.println(name+" was connected. Online: "+(clients.size()+modClients.size()));
+            out.println(Texts.WELCOME.putInBetween("USER",name));
+            if (name.contains("MOD")) out.println(Texts.MOD_ACTS);
+            System.out.println(name+Texts.CONNECTED+(clients.size()+modClients.size()));
 
             ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
             while ((userMessage = in.readLine()) != null) {
@@ -61,9 +59,9 @@ public class ClientHandler implements Runnable {
                     }, delayTimer, TimeUnit.SECONDS);
             }
         } catch (IOException | InterruptedException e) {
-            System.out.println("Client error: " + e.getMessage());}
+            System.out.println(Texts.CLIENT_ERROR + e.getMessage());}
         finally {if (out != null) {clients.remove(out); modClients.remove(out);}
-            System.out.println(name+" has left: Online: "+ (clients.size()+modClients.size()));
+            System.out.println(name+Texts.HAS_LEFT+ (clients.size()+modClients.size()));
         }
     }
 }

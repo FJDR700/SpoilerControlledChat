@@ -4,7 +4,7 @@ import java.util.*;
 
 public class ModTools {
     private static boolean spoilerControlled = true;
-    private static List<Act> acts = new ArrayList<>();
+    private static List<Acts> acts = new ArrayList<>();
 
     public static boolean spoilerControlMode(String text) throws InterruptedException {
         String[] nameMessage = text.split(": ");
@@ -22,9 +22,9 @@ public class ModTools {
         if (spoilerControlled){
             String[] nameMessage = text.split(": ");
             if (nameMessage[0].contains("MOD")) switch (nameMessage[1].toLowerCase()) {
-                case "/d" -> acts.add(Act.DELETE);
-                case "/u" -> acts.add(Act.UNTOUCH);
-                case "/h" -> acts.add(Act.HIGHLIGHT);
+                case "/d" -> acts.add(Acts.DELETE);
+                case "/u" -> acts.add(Acts.UNTOUCH);
+                case "/h" -> acts.add(Acts.HIGHLIGHT);
                 case "/ra" -> acts.clear();}
             if (!nameMessage[0].contains("MOD") && !acts.isEmpty()){
             return switch (acts.getFirst()) {
