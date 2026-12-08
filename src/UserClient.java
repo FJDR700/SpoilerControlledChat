@@ -8,11 +8,8 @@ public class UserClient implements Runnable {
 
     @Override
     public void run() {
-        try {
-            String text;
-            while ((text = in.readLine()) != null) {
-                System.out.println(text);
-            }
+        try {String text;
+            while ((text = in.readLine()) != null) {System.out.println(text);}
         } catch (IOException e) {System.out.println("Connection is closed.");}
     }
 
@@ -22,8 +19,7 @@ public class UserClient implements Runnable {
             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
-            System.out.print("[Blank names are not allowed]\n" +
-                    "[Name with \"MOD\" to become moderator]\nWrite your name: ");
+            System.out.print("[Name with \"MOD\" to become moderator]\nWrite your name: ");
             String name = "";
             while(name.isBlank()) {name = scan.nextLine().trim();}
             out.println(name);
@@ -38,8 +34,6 @@ public class UserClient implements Runnable {
                 out.println(message);
                 if (message.equalsIgnoreCase("/quit")) break;
             }
-        } catch (IOException e) {
-            System.out.println("Couldn't connect: "+e.getMessage());
-        }
+        } catch (IOException e) {System.out.println("Couldn't connect: "+e.getMessage());}
     }
 }

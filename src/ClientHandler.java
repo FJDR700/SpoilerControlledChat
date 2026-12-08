@@ -30,8 +30,10 @@ public class ClientHandler implements Runnable {
             if (name.contains("MOD")) {modClients.add(out);}
             else clients.add(out);
 
-            out.println("Welcome "+name+" Write /quit to leave. \n[blank messages won't be sent]");
-            if (name.contains("MOD")) out.println("[/sc = Spoiler Control Mode | /nc = Normal Chat Mode | /d = Delete Message]");
+            out.println("Welcome "+name+"! Write /quit to leave.");
+            if (name.contains("MOD")) out.println("[/s = Spoiler control mode]\n" +
+                    "[/n = Normal chat mode]\n[/d = Delete message]\n" +
+                    "[/u = Untouch message]\n[/h = Highlight message]\n[/ra = Remove all inputted acts]");
             System.out.println(name+" was connected. Online: "+(clients.size()+modClients.size()));
 
             ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
@@ -46,15 +48,14 @@ public class ClientHandler implements Runnable {
                 }
 
                 int delayTimer =0;
-                if (ModTools.spoilerControlMode(text)) delayTimer = 10;
-
+                if (ModTools.spoilerControlMode(text)) delayTimer = 5;
                 scheduler.schedule(()->{
                     String filteredText = ModTools.spoilerChecker(text);
                     for (var receiver : clients) {
                         synchronized (receiver) {
                             receiver.println(filteredText);
                         }
-                    }
+                    }ModTools.removeUsedAct(text);
                     }, delayTimer, TimeUnit.SECONDS);
             }
         } catch (IOException | InterruptedException e) {
