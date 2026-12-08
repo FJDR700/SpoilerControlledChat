@@ -48,7 +48,10 @@ public class ClientHandler implements Runnable {
                 }
 
                 int delayTimer =0;
+
                 if (ModTools.spoilerControlMode(text)) delayTimer = 5;
+
+
                 scheduler.schedule(()->{
                     String filteredText = ModTools.spoilerChecker(text);
                     for (var receiver : clients) {

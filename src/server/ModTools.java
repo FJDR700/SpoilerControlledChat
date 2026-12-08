@@ -20,12 +20,15 @@ public class ModTools {
 
     public static String spoilerChecker(String text){
         if (spoilerControlled){
-            String[] nameMessage = text.split(": ");
-            if (nameMessage[0].contains("MOD")) switch (nameMessage[1].toLowerCase()) {
-                case "/d" -> acts.add(Acts.DELETE);
-                case "/u" -> acts.add(Acts.UNTOUCH);
-                case "/h" -> acts.add(Acts.HIGHLIGHT);
-                case "/ra" -> acts.clear();}
+            String[] nameMessage = text.split(": "),
+                    instantActs = nameMessage[1].split("");
+            if (nameMessage[0].contains("MOD"))
+                for (var c : instantActs){if (instantActs[0].equals("/"))
+                    switch (c.toLowerCase()){
+                    case "d" -> acts.add(Acts.DELETE);
+                    case "u" -> acts.add(Acts.UNTOUCH);
+                    case "h" -> acts.add(Acts.HIGHLIGHT);
+                    case "r" -> acts.clear();}}
             if (!nameMessage[0].contains("MOD") && !acts.isEmpty()){
             return switch (acts.getFirst()) {
                 case DELETE ->  nameMessage[0]+": <message deleted>";

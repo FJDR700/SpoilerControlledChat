@@ -2,9 +2,11 @@ package server;
 
 public enum Texts {
     WELCOME("Welcome USER! Write /quit to leave."),
-    MOD_ACTS("[/s = Spoiler control mode]\n" +
-            "[/n = Normal chat mode]\n[/d = Delete message]\n" +
-            "[/u = Untouch message]\n[/h = Highlight message]\n[/ra = Remove all inputted acts]"),
+    MOD_ACTS("~~~~~~~~~~~~~~~~~~CHAT MODES~~~~~~~~~~~~~~~~~~\n" +
+            "[/s = Spoiler control mode] [/n = Normal mode]\n" +
+            "\n~~~INSTANT ACTS [Example: /hud... = 3+ changed messages]~~~\n" +
+            "[/d = Delete message] [/u = Untouch message]\n" +
+            "[/h = Highlight message] [/r = Remove all inputted acts]"),
     CONNECTED(" was connected. Online: "),
     CLIENT_ERROR("Client error: "),
     HAS_LEFT(" has left: Online: "),
