@@ -2,9 +2,11 @@ package server;
 
 public enum Texts {
     WELCOME("Welcome USER! Write /quit to leave."),
-    MOD_ACTS("~~~~~~~~~~~~~~~~~~CHAT MODES~~~~~~~~~~~~~~~~~~\n" +
-            "[/s = Spoiler control mode] [/n = Normal mode]\n" +
-            "\n~~~INSTANT ACTS [Example: /hud... = 3+ changed messages]~~~\n" +
+    MOD_GUIDE("~~~~~~~~~~~~~~~~~~~~~~~~~~CHAT MODES~~~~~~~~~~~~~~~~~~~~~~~~~~\n" +
+            "[/sc = Spoiler control mode] [/n, /s0 or /m0 = Normal mode]\n" +
+            "\n~~~~~~~~~~~DELAY USER CHAT [Example: /s10 = 10 sec]~~~~~~~~~~~\n" +
+            "[/s[n] = n sec] [/m[n] = n min] [Min-Max[n] = 1-999]\n" +
+            "\n~~~HANDLE MESSAGES [Example: /hud... = 3+ handled messages]~~~\n" +
             "[/d = Delete message] [/u = Untouch message]\n" +
             "[/h = Highlight message] [/r = Remove all inputted acts]"),
     CONNECTED(" was connected. Online: "),
@@ -12,7 +14,6 @@ public enum Texts {
     HAS_LEFT(" has left: Online: "),
     SERVER_IS_READY("Server is ready on port 7000"),
     SERVER_ERROR("Server error ");
-
 
     private final String sweText;
     Texts(String sweText) {this.sweText = sweText;}

@@ -20,26 +20,25 @@ public class ClientHandler implements Runnable {
     public void run() {
 
         PrintWriter out = null;
-        String name = "";
+        String name = "",message;
         try (Socket client = socket){
 
             BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
             out = new PrintWriter(client.getOutputStream(), true);
-            String message = in.readLine(),userMessage;
+            name = in.readLine().trim();
 
-            if (message == null|| message.isBlank()) name = "Unknown";
-            else name = message.trim();
+            if (name.equals("MOD")|| name.isBlank()) name = "Anon #"+ModTools.addAnon();
             if (name.contains("MOD")) {modClients.add(out);}
             else clients.add(out);
 
             out.println(Texts.WELCOME.putInBetween("USER",name));
-            if (name.contains("MOD")) out.println(Texts.MOD_ACTS);
+            if (name.contains("MOD")) out.println(Texts.MOD_GUIDE);
             System.out.println(name+Texts.CONNECTED+(clients.size()+modClients.size()));
 
             ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-            while ((userMessage = in.readLine()) != null) {
-                if (userMessage.equalsIgnoreCase("/quit")) break;
-                String text = name+": "+userMessage;
+            while ((message = in.readLine()) != null) {
+                if (message.equalsIgnoreCase("/quit")) break;
+                String text = name+": "+message;
 
                 for (var modReceiver : modClients) {
                     synchronized (modReceiver) {
@@ -47,19 +46,15 @@ public class ClientHandler implements Runnable {
                     }
                 }
 
-                int delayTimer =0;
-
-                if (ModTools.spoilerControlMode(text)) delayTimer = 5;
-
-
+                ModTools.changeModes(text);
                 scheduler.schedule(()->{
-                    String filteredText = ModTools.spoilerChecker(text);
+                    String handledText = ModTools.handleMessage(text);
                     for (var receiver : clients) {
                         synchronized (receiver) {
-                            receiver.println(filteredText);
+                            receiver.println(handledText);
                         }
                     }ModTools.removeUsedAct(text);
-                    }, delayTimer, TimeUnit.SECONDS);
+                    }, ModTools.delayUserChat(text), ModTools.getTimeUnit());
             }
         } catch (IOException | InterruptedException e) {
             System.out.println(Texts.CLIENT_ERROR + e.getMessage());}

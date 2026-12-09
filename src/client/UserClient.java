@@ -22,8 +22,7 @@ public class UserClient implements Runnable {
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
             System.out.print(Texts.INPUT_NAME);
-            String name = "";
-            while(name.isBlank()) {name = scan.nextLine().trim();}
+            String name = scan.nextLine().trim();
             out.println(name);
 
             Thread receiver = new Thread(new UserClient(in));

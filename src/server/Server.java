@@ -9,7 +9,7 @@ public class Server {
     static void main(String[] args) {
         List<PrintWriter> clients = new CopyOnWriteArrayList<>(),
                 modClients = new CopyOnWriteArrayList<>();
-        ExecutorService pool = Executors.newFixedThreadPool(10);
+        ExecutorService pool = Executors.newFixedThreadPool(1000);
         try (ServerSocket server = new ServerSocket(7000)) {
             System.out.println(Texts.SERVER_IS_READY);
             while (true) {
