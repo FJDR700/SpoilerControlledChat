@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/SpoilerControlledChat.iml" filepath="$PROJECT_DIR$/SpoilerControlledChat.iml" />
+      <module fileurl="file://$PROJECT_DIR$/SpoilerControlledLiveChat.iml" filepath="$PROJECT_DIR$/SpoilerControlledLiveChat.iml" />
     </modules>
   </component>
 </project>
