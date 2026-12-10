@@ -22,7 +22,7 @@ public class ModTools {
         }
     }
 
-    public static int delayUserChat(String text) {
+    public static int delayUserLiveChat(String text) {
         String[] nameMessage = text.split(": ");
         if (nameMessage[0].contains("MOD") && nameMessage[1].matches("/[SsMm][1-9][0-9]*")){
             timer = Integer.parseInt(nameMessage[1].substring(2));
