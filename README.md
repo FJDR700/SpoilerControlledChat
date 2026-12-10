@@ -1,5 +1,6 @@
 Moderator guide:
 
+~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~CHAT MODES~~~~~~~~~~~~~~~~~~~~~~~~~~
 [/sc = Spoiler control mode] [/n, /s0 or /m0 = Normal mode]
 
