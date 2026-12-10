@@ -54,7 +54,7 @@ public class ClientHandler implements Runnable {
                             receiver.println(handledText);
                         }
                     }ModTools.removeUsedAct(text);
-                    }, ModTools.delayUserLiveChat(text), ModTools.getTimeUnit());
+                    }, ModTools.delayUserStreamChat(text), ModTools.getTimeUnit());
             }
         } catch (IOException | InterruptedException e) {
             System.out.println(Texts.CLIENT_ERROR + e.getMessage());}

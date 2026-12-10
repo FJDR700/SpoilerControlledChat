@@ -1,10 +1,10 @@
 package server;
 
 public enum Texts {
-    WELCOME("Welcome USER to our live chat! Write /quit to leave."),
-    MOD_GUIDE("~~~~~~~~~~~~~~~~~~~~~~LIVE CHAT MODES~~~~~~~~~~~~~~~~~~~~~~~~\n" +
+    WELCOME("Welcome USER to our stream chat! Write /quit to leave."),
+    MOD_GUIDE("~~~~~~~~~~~~~~~~~~~~~STREAM CHAT MODES~~~~~~~~~~~~~~~~~~~~~~~\n" +
             "[/sc = Spoiler control mode] [/n, /s0 or /m0 = Normal mode]\n" +
-            "\n~~~~~~~~DELAY USER LIVE CHAT [Example: /s10 = 10 sec]~~~~~~~~\n" +
+            "\n~~~~~~~DELAY USER STREAM CHAT [Example: /s10 = 10 sec]~~~~~~~\n" +
             "[/s[n] = n sec] [/m[n] = n min] [Min-Max[n] = 1-999]\n" +
             "\n~~~HANDLE MESSAGES [Example: /hud...= 3+ handled messages]~~~\n" +
             "[/d = Delete message] [/u = Untouch message]\n" +
